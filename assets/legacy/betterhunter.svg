@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="324" viewBox="0 0 490 270" role="img" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif"><title>BetterHunter — archive document</title><desc>An Android reverse-engineering experiment. Explored ru.hh.android, then built a Kotlin MVP for local vacancy search. Dark mode made the cut. Priorities were set.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#14232b"/><stop offset=".85" stop-color="#0b1119"/></linearGradient><linearGradient id="read" x2="0" y2="1"><stop stop-color="#6bdae0" stop-opacity="0"/><stop offset=".5" stop-color="#6bdae0" stop-opacity=".055"/><stop offset="1" stop-color="#6bdae0" stop-opacity="0"/></linearGradient><clipPath id="doc"><path d="M1 1H451L489 29V239L466 269H1Z"/></clipPath></defs>
+<path d="M1 1H451L489 29V239L466 269H1Z" fill="url(#paper)" stroke="#263c47" stroke-width="1.4"/><path d="M1 269V1H180 M489 211V239L466 269H320" fill="none" stroke="#f2f6fa" stroke-opacity=".8" stroke-width="1.1"/>
+<path d="M29 25l4 4-4 4-4-4Z" fill="#f2f6fa"/>
+<text x="40" y="35" font-size="11" fill="#f2f6fa" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" >ARCHIVE DOCUMENT / 02</text>
+<text x="26" y="83" font-size="29" fill="#e9edf2" >BetterHunter</text>
+<path d="M26 103H464" stroke="#52616a" stroke-opacity=".48"/>
+<path d="M26 120V222" stroke="#f2f6fa" stroke-width="1.4"/>
+<text x="40" y="137" font-size="20" fill="#c8d4dd" font-family="Georgia, Times New Roman, serif" font-style="italic">An Android reverse-engineering experiment.</text>
+<text x="40" y="167" font-size="18.5" fill="#a9bbc5" font-family="Georgia, Times New Roman, serif" font-style="italic">Explored ru.hh.android, then built a Kotlin</text>
+<text x="40" y="188" font-size="18.5" fill="#a9bbc5" font-family="Georgia, Times New Roman, serif" font-style="italic">MVP for local vacancy search. Dark mode</text>
+<text x="40" y="209" font-size="18.5" fill="#a9bbc5" font-family="Georgia, Times New Roman, serif" font-style="italic">made the cut. Priorities were set.</text>
+<path d="M26 234H464" stroke="#263c47"/>
+<text x="26" y="253" font-size="8" fill="#728c98" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" >HISTORY PRESERVED</text>
+<text x="448" y="253" font-size="10" fill="#f2f6fa" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" text-anchor="end">OPEN REPOSITORY</text>
+<path d="M454 253l8-8m-6 0h6v6" stroke="#f2f6fa" fill="none" stroke-width="1.2"/>
+<g clip-path="url(#doc)"><rect y="-30" width="490" height="30" fill="url(#read)"><animate attributeName="y" values="-30;-30;271;271" keyTimes="0;.3;.7;1" dur="8s" begin="4s" repeatCount="indefinite"/></rect></g></svg>

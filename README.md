@@ -95,6 +95,21 @@ I'm interested in:
 
 ---
 
+<p align="left">
+  <img src="assets/legacy/island-of-legacy.svg"
+       width="100%" alt="Island of Legacy.">
+</p>
+<p align="center">
+  <a href="https://github.com/CallesnikovProduction/clapctrl-main"><img src="assets/legacy/clapctrl.svg" width="49%" alt="ClapCtrl"></a>
+  <a href="https://github.com/CallesnikovProduction/betterhunter-rea-testing"><img src="assets/legacy/betterhunter.svg" width="49%" alt="BetterHunter"></a>
+</p>
+<p align="left">
+  <img src="assets/legacy/archive-footer.svg"
+       width="100%" alt="History preserved">
+</p>
+
+---
+
 <p align="center">
   <img src="assets/finale/stay-curious.svg"
        width="100%"
