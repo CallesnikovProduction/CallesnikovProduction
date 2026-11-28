@@ -16,7 +16,7 @@ I started taking programming seriously in 2025 with Java. Since then, my interes
 
 Sometimes a vibecoder. Always curious about what happens under the hood.
 
-
+---
 
 <p align="left">
   <img src="assets/projects/selected-work.svg"
@@ -32,25 +32,7 @@ Sometimes a vibecoder. Always curious about what happens under the hood.
   <a href="https://github.com/CallesnikovProduction/jvm-deslop-please-skill"><img src="assets/projects/jvm-deslop-please-skill.svg" width="49%" alt="JVM Deslop Please"></a>
 </p>
 
-
-
-<sub><code>02 / SELECTED WORK</code></sub>
-# Things I build.
-
-I'm particularly interested in building tools that make other tools better.
-
-My projects explore software architecture, developer automation, knowledge discovery, and the relationship between human judgment and machine execution.
-
-### Selected projects
-
-**JVM Deslop Please**
-
-An evidence-driven architecture auditing and refactoring skill for Java and Kotlin. Built around static analysis, behavioral verification, and controlled architectural changes.
-
-**Onionall Brawler**
-
-An experimental discovery and research system exploring information retrieval, process orchestration, and darknet engineering.
-
+---
 
 <sub><code>03 / ENGINEERING</code></sub>
 # Under the hood.
@@ -60,21 +42,38 @@ Kotlin is my main engineering language. Java is where it all began. Rust is wher
 I'm interested in:
 
 - JVM and backend engineering.
-    
 - Software architecture and distributed systems.
-    
 - AI agents and developer tooling.
-    
 - Automation and information retrieval.
-    
 - Reverse engineering and software internals.
-    
 
-## Engineering Bookshelf
+---
 
-_From language fundamentals to concurrent and cross-platform systems._
+<p align="left">
+  <img src="assets/books/bookshelf-header.svg"
+       width="100%" alt="Engineering Bookshelf.">
+</p>
+<p align="center">
+  <img src="assets/books/java-core.svg"
+       width="100%" alt="Java Core">
+</p>
+<p align="center">
+  <img src="assets/books/java-concurrency.svg"
+       width="100%" alt="Java Concurrency in Practice">
+</p>
+<p align="center">
+  <img src="assets/books/kotlin-in-action.svg"
+       width="100%" alt="Kotlin in Action">
+</p>
+<p align="center">
+  <img src="assets/books/kotlin-multiplatform.svg"
+       width="100%" alt="Kotlin Multiplatform">
+</p>
+<p align="center">
+  <img src="assets/books/rust.svg"
+       width="100%" alt="The Rust Programming Language">
+</p>
 
-Books that have shaped, challenged, or expanded my understanding of software engineering.
 
 ## Outside the IDE.
 

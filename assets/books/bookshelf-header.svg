@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-labelledby="title" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+<title id="title">Engineering Bookshelf.</title>
+<defs><linearGradient id="accent"><stop stop-color="#FFB266"/><stop offset=".5" stop-color="#F47B35"/><stop offset="1" stop-color="#ED514C"/></linearGradient></defs>
+<text x="6" y="27" font-size="16" letter-spacing="3" fill="#92929A">04 / KNOWLEDGE &amp; RESEARCH</text>
+<text x="3" y="100" font-size="67" font-weight="400" letter-spacing="-3" fill="#F5F5F7">Engineering <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="url(#accent)">Bookshelf.</tspan></text>
+<text x="6" y="143" font-size="22" fill="#A5A5AD">From language fundamentals to concurrent and cross-platform systems.</text>
+</svg>
