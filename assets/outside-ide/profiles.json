@@ -1,0 +1,38 @@
+{
+  "eyebrow": "06 / CREATIVE FREQUENCIES",
+  "title_main": "Outside the ",
+  "title_em": "IDE.",
+  "subtitle": "Not everything I create needs to compile.",
+  "profiles": [
+    {
+      "id": "suno-1",
+      "label": "Suno #1",
+      "service": "suno",
+      "url": "https://suno.com/@callkvprod",
+      "accent": "#ff9a67",
+      "bg1": "#201b21",
+      "bg2": "#141416",
+      "visual": "eq"
+    },
+    {
+      "id": "soundcloud",
+      "label": "SoundCloud",
+      "service": "soundcloud",
+      "url": "https://soundcloud.com/crh70r4ahf2x?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+      "accent": "#ff914c",
+      "bg1": "#2a1d17",
+      "bg2": "#151416",
+      "visual": "scope"
+    },
+    {
+      "id": "suno-2",
+      "label": "Suno #2",
+      "service": "suno",
+      "url": "https://suno.com/@mojjevellery",
+      "accent": "#c38bea",
+      "bg1": "#261b30",
+      "bg2": "#151418",
+      "visual": "eq"
+    }
+  ]
+}

@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "caa0be82e999207f",
+        "id": "6caf550739b37e15",
         "type": "tabs",
         "children": [
           {
-            "id": "0e5b0625a8c60761",
+            "id": "7390334762ee4fef",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "README.md",
-                "mode": "source",
-                "source": false
+                "file": "assets/outside-ide/outside-the-ide-stage.svg"
               },
-              "icon": "lucide-file",
-              "title": "README"
+              "icon": "lucide-image",
+              "title": "outside-the-ide-stage"
             }
           }
         ]
@@ -99,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "README.md",
+                "file": "assets/outside-ide/outside-the-ide-stage.svg",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +116,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "README.md",
+                "file": "assets/outside-ide/outside-the-ide-stage.svg",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "README.md",
+                "file": "assets/outside-ide/outside-the-ide-stage.svg",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,30 +186,32 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "0e5b0625a8c60761",
+  "active": "7390334762ee4fef",
   "lastOpenFiles": [
+    "assets/outside-ide/soundcloud.svg",
+    "assets/outside-ide/suno-1.svg",
+    "assets/outside-ide/suno-2.svg",
+    "README.md",
+    "assets/outside-ide/profiles.json",
+    "assets/outside-ide/outside-the-ide-stage.svg",
+    "assets/outside-ide",
+    "tools/build_outside_the_ide.py",
+    "assets/immortal-headline.svg",
+    "assets/stack/icons/apachekafka.svg",
+    "assets/stack/preview/core-logo.png",
+    "tools/build_neural_map.py",
+    "assets/stack/technologies.json",
+    "assets/stack/preview/README.md",
+    "assets/stack/preview",
+    "assets/stack/neural-map.svg",
+    "assets/stack/icons/swift.svg",
+    "assets/stack/icons/sqlite.svg",
+    "assets/stack/icons/NOTICE.md",
+    "assets/stack/icons",
+    "assets/stack",
     "assets/books/covers/README.md",
     "assets/books/tmpn8blnyl2",
-    "assets/books/covers/rust.png",
-    "assets/books/covers/kotlin-multiplatform.png",
-    "assets/books/covers/kotlin-in-action.png",
-    "assets/books/covers/java-core.png",
-    "assets/books/covers/java-core.png",
-    "assets/heart.gif",
-    "assets/books/covers/java-concurrency.png",
-    "assets/catmeme.gif",
     "assets/books/covers",
-    "assets/books/rust.svg",
-    "assets/books/kotlin-multiplatform.svg",
-    "assets/books",
-    "tools/build_bookshelf.py",
-    "README.md",
-    "assets/projects/tmpy16w9vrl",
-    "assets/projects/tmptn5f506x",
-    "assets/projects/tmp08ysa821",
-    "assets/projects/tmptmdn_ngw",
-    "assets/projects/previews",
-    "tools/build_portfolio.py",
     "file:C:/Users/Степан/AppData/Local/Temp/Rar$DIa3732.39785.rartemp/README-section.md"
   ]
 }

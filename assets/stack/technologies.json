@@ -1,0 +1,13 @@
+{
+  "orbital_speed": 1.125,
+  "signal_travel_seconds": 0.7,
+  "domain_slot_seconds": 4.6,
+  "domains": [
+    {"id":"languages","name":"Languages","emoji":"⌨️","color":"#efa16c","items":[["Java","#a86216","openjdk"],["Kotlin","#7954e8","kotlin"],["Swift","#b84432","swift"],["Objective-C","#3567ba","apple"],["Rust","#a35a3d","rust"]]},
+    {"id":"frameworks","name":"Frameworks","emoji":"🧩","color":"#c19af4","items":[["Spring Boot","#478030","springboot"],["Ktor","#7050cc","ktor"],["Hibernate","#626f78","hibernate"],["JHipster","#b83251","jhipster"]]},
+    {"id":"data","name":"Data & Messaging","emoji":"🗄️","color":"#83b9ed","items":[["PostgreSQL","#3765a8","postgresql"],["SQLite","#176184","sqlite"],["Apache Kafka","#3b373e","apachekafka"]]},
+    {"id":"devops","name":"DevOps","emoji":"⚙️","color":"#e3b379","items":[["Docker","#167db9","docker"],["Gradle","#14555e","gradle"],["Maven","#b8224c","apachemaven"],["Linux","#826a27","linux"],["Omarchy","#344154","archlinux"]]},
+    {"id":"tools","name":"Tools","emoji":"🛠️","color":"#8bd4c3","items":[["Git","#bd4934","git"],["GitHub","#393b43","github"],["GitLab","#ba4f27","gitlab"],["IntelliJ IDEA","#514359","intellijidea"],["Obsidian","#7848cb","obsidian"],["Postman","#ac4d24","postman"],["JADX","#4d5058","jadx"]]},
+    {"id":"mobile","name":"Mobile","emoji":"📱","color":"#db8cc6","items":[["Android Studio","#227c53","androidstudio"],["Kotlin Multiplatform","#7954e8","kotlin"],["Jetpack Compose","#337fa9","jetpackcompose"]]}
+  ]
+}
