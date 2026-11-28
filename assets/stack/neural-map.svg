@@ -12,7 +12,7 @@
 </defs>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}.emoji{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}.static{display:none}@media(prefers-reduced-motion:reduce){.motion{display:none}.static{display:inline}}</style>
 <text x="4" y="17" font-size="13" letter-spacing="2.7" fill="#93939d">05 / ENGINEERING TOOLCHAIN</text>
-<text x="0" y="69" font-size="55" letter-spacing="-2.5" fill="#F5F5F7">Under the <tspan font-family="Georgia,'Times New Roman',serif" font-style="italic" fill="url(#heading)">hood.</tspan></text>
+<text x="0" y="69" font-size="55" letter-spacing="-2.5" fill="#F5F5F7">Map of techonology <tspan font-family="Georgia,'Times New Roman',serif" font-style="italic" fill="url(#heading)">stack.</tspan></text>
 <text x="4" y="97" font-size="15" fill="#a5a5ad">An interconnected ecosystem of languages, tools and systems.</text>
 <g transform="translate(0 112)">
  <rect x="1" y="1" width="998" height="666" rx="22" fill="#101014" stroke="#34313b"/>

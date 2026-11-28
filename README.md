@@ -4,10 +4,39 @@
        alt="Callesnikov Production"/>
 </p>
 
+---
 
-<sub><code>01 / THE PERSON</code></sub>
-# Behind the code.
+<svg width="1200" height="90" viewBox="0 0 1200 140" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" role="img" aria-label="01 / THE PERSON — Behind the code.">
+  <defs>
+    <linearGradient id="behindGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD092"/>
+      <stop offset="45%" stop-color="#FF9B65"/>
+      <stop offset="100%" stop-color="#ED514C"/>
+    </linearGradient>
+  </defs>
 
+  <rect width="1200" height="140" fill="transparent"/>
+
+  <text
+    x="0"
+    y="24"
+    fill="#99949F"
+    font-size="11"
+    letter-spacing="2.4"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    01 / THE PERSON
+  </text>
+
+  <text
+    x="0"
+    y="95"
+    fill="#F5F5F7"
+    font-size="64"
+    letter-spacing="-2.6"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    Behind the <tspan fill="url(#behindGradient)" font-family="Georgia, 'Times New Roman', serif" font-style="italic">code.</tspan>
+  </text>
+</svg>
 > Misunderstood programmer. Generated genius. Not a billionaire yet.
 
 I'm Stephan, a 20-year-old software engineer and computer science student.
@@ -34,9 +63,39 @@ Sometimes a vibecoder. Always curious about what happens under the hood.
 
 ---
 
-<sub><code>03 / ENGINEERING</code></sub>
-# Under the hood.
+<svg width="1200" height="90" viewBox="0 0 1200 140" fill="none" xmlns="http://www.w3.org/2000/svg" ```
+preserveAspectRatio="xMinYMin meet"
+``` role="img" aria-label="03 / ENGINEERING — Under the hood.">
+  <defs>
+    <linearGradient id="hoodGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD092"/>
+      <stop offset="45%" stop-color="#FF9B65"/>
+      <stop offset="100%" stop-color="#ED514C"/>
+    </linearGradient>
+  </defs>
 
+  <rect width="1200" height="140" fill="transparent"/>
+
+  <text
+    x="0"
+    y="24"
+    fill="#99949F"
+    font-size="11"
+    letter-spacing="2.4"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    03 / ENGINEERING
+  </text>
+
+  <text
+    x="0"
+    y="95"
+    fill="#F5F5F7"
+    font-size="64"
+    letter-spacing="-2.6"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">
+    Under the <tspan fill="url(#hoodGradient)" font-family="Georgia, 'Times New Roman', serif" font-style="italic">hood.</tspan>
+  </text>
+</svg>
 Kotlin is my main engineering language. Java is where it all began. Rust is where my curiosity currently takes me.
 
 I'm interested in:
@@ -89,6 +148,7 @@ I'm interested in:
 ---
 
 <p align="center">
-  <img src="assets/heart.gif" width="180" alt="heart">
+  <img src="assets/finale/stay-curious.svg"
+       width="100%"
+       alt="Stay curious. Be yourself. Live in the moment.">
 </p>
-

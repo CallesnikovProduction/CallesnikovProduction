@@ -1,0 +1,1 @@
+Put snoopy.gif here.
