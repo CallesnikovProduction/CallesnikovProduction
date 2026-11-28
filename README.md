@@ -17,41 +17,21 @@ I started taking programming seriously in 2025 with Java. Since then, my interes
 Sometimes a vibecoder. Always curious about what happens under the hood.
 
 
+
 <p align="left">
   <img src="assets/projects/selected-work.svg"
        width="100%"
        alt="Things I build.">
 </p>
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CallesnikovProduction/ksenax-local-mobile">
-        <img src="assets/projects/ksenax-local-mobile.svg"
-             width="100%" alt="ksenax-local-mobile">
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CallesnikovProduction/earthquake-fourier-processing">
-        <img src="assets/projects/earthquake-fourier-processing.svg"
-             width="100%" alt="earthquake-fourier-processing">
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CallesnikovProduction/onionall-github-mirror">
-        <img src="assets/projects/onionall-github-mirror.svg"
-             width="100%" alt="onionall-github-mirror">
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CallesnikovProduction/jvm-deslop-please-skill">
-        <img src="assets/projects/jvm-deslop-please-skill.svg"
-             width="100%" alt="jvm-deslop-please-skill">
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/CallesnikovProduction/ksenax-local-mobile"><img src="assets/projects/ksenax-local-mobile.svg" width="49%" alt="OpenKsenax Mobile"></a>
+  <a href="https://github.com/CallesnikovProduction/earthquake-fourier-processing"><img src="assets/projects/earthquake-fourier-processing.svg" width="49%" alt="Earthquake Fourier Processing"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/CallesnikovProduction/onionall-github-mirror"><img src="assets/projects/onionall-github-mirror.svg" width="49%" alt="Onionall Brawler"></a>
+  <a href="https://github.com/CallesnikovProduction/jvm-deslop-please-skill"><img src="assets/projects/jvm-deslop-please-skill.svg" width="49%" alt="JVM Deslop Please"></a>
+</p>
+
 
 
 <sub><code>02 / SELECTED WORK</code></sub>
