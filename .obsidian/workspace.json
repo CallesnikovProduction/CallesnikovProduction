@@ -11,12 +11,14 @@
             "id": "7390334762ee4fef",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "assets/outside-ide/outside-the-ide-stage.svg"
+                "file": "README.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "outside-the-ide-stage"
+              "icon": "lucide-file",
+              "title": "README"
             }
           }
         ]
@@ -97,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "assets/outside-ide/outside-the-ide-stage.svg",
+                "file": "README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -116,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "assets/outside-ide/outside-the-ide-stage.svg",
+                "file": "README.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -159,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "assets/outside-ide/outside-the-ide-stage.svg",
+                "file": "README.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,12 +190,13 @@
   },
   "active": "7390334762ee4fef",
   "lastOpenFiles": [
+    "assets/outside-ide/outside-the-ide-stage.svg",
+    "assets/outside-ide/outside-the-ide-footer.svg",
     "assets/outside-ide/soundcloud.svg",
     "assets/outside-ide/suno-1.svg",
     "assets/outside-ide/suno-2.svg",
     "README.md",
     "assets/outside-ide/profiles.json",
-    "assets/outside-ide/outside-the-ide-stage.svg",
     "assets/outside-ide",
     "tools/build_outside_the_ide.py",
     "assets/immortal-headline.svg",

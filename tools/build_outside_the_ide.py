@@ -1,295 +1,105 @@
-import os, json, math, zipfile, textwrap, html
+#!/usr/bin/env python3
+"""Build self-contained SMIL SVGs and README snippet using Python 3 stdlib."""
 from pathlib import Path
+import math, json, html, xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parent.parent
+OUT=ROOT/'assets'/'outside-ide'
+ESC=lambda s:html.escape(str(s),quote=True)
+FONT="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif"
+TAU=math.tau
 
-root = Path('/mnt/data/outside-the-ide')
-assets = root/'assets'/'outside-ide'
-tools = root/'tools'
-assets.mkdir(parents=True, exist_ok=True)
-tools.mkdir(parents=True, exist_ok=True)
+def svg(w,h,body,label):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{ESC(label)}" font-family="{FONT}"><title>{ESC(label)}</title>{body}</svg>\n'
 
-config = {
-    "eyebrow": "06 / CREATIVE FREQUENCIES",
-    "title_main": "Outside the ",
-    "title_em": "IDE.",
-    "subtitle": "Not everything I create needs to compile.",
-    "profiles": [
-        {"id":"suno-1","label":"Suno #1","service":"suno","url":"https://suno.com/@callkvprod","accent":"#ff9a67","bg1":"#201b21","bg2":"#141416","visual":"eq"},
-        {"id":"soundcloud","label":"SoundCloud","service":"soundcloud","url":"https://soundcloud.com/crh70r4ahf2x?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing","accent":"#ff914c","bg1":"#2a1d17","bg2":"#151416","visual":"scope"},
-        {"id":"suno-2","label":"Suno #2","service":"suno","url":"https://suno.com/@mojjevellery","accent":"#c38bea","bg1":"#261b30","bg2":"#151418","visual":"eq"},
-    ]
-}
+def txt(x,y,s,size=9,color='#99949f',extra=''):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {extra}>{ESC(s)}</text>'
 
-(root/'assets'/'outside-ide'/'profiles.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
+def pts(p):return ' '.join(f'{x:.1f},{y:.1f}' for x,y in p)
+def anim(attr,values,dur,extra=''):
+    return f'<animate attributeName="{attr}" values="{";".join(values)}" dur="{dur}s" repeatCount="indefinite" {extra}/>'
 
-def esc(s):
-    return html.escape(s, quote=True)
+def poly(states,fill,extra=''):
+    values=[pts(s) for s in states];return f'<polygon points="{values[0]}" fill="{fill}" {extra}>{anim("points",values+[values[0]],6.4)}</polygon>'
 
-def stage_svg(cfg):
-    width, height = 1200, 470
-    # Build 3D bars
-    bar_groups = []
-    grid_lines = []
-    # screen projection helpers
-    def project(x, y, z):
-        return (600 + x*18 + z*14, 350 + x*1.1 - z*8 - y)
-    # floor grid
-    for i in range(-22, 23, 2):
-        a = project(i, 0, 0)
-        b = project(i, 0, 9)
-        grid_lines.append(f'<path d="M{a[0]:.1f} {a[1]:.1f} L{b[0]:.1f} {b[1]:.1f}" stroke="#856082" stroke-opacity="0.20" fill="none"/>')
-    for j in range(0, 10):
-        a = project(-22, 0, j)
-        b = project(22, 0, j)
-        grid_lines.append(f'<path d="M{a[0]:.1f} {a[1]:.1f} L{b[0]:.1f} {b[1]:.1f}" stroke="#856082" stroke-opacity="0.20" fill="none"/>')
-    # bars in depth order back to front
-    idx = 0
-    for z in range(5, -1, -1):
-        for i in range(0, 31):
-            x = i - 15.8
-            px, py = project(x, 0, z)
-            w = 11.5 - z*0.7
-            d = 8.2 - z*0.45
-            base_h = 78 - z*8
-            hue = (315 + i*2.5) % 360
-            front = f'hsl({hue:.1f},73%,{46-z*3}%)'
-            side = f'hsl({hue:.1f},65%,{25-z}%)'
-            top = f'hsl({hue:.1f},86%,{72-z*2}%)'
-            stroke = f'hsl({hue:.1f},85%,70%)'
-            vals = [0.30, 0.92, 0.55, 1.00, 0.42, 0.78]
-            # rotate vals based on i/z
-            shift = (i + z*2) % len(vals)
-            vals = vals[shift:] + vals[:shift]
-            dur = 1.8 + ((i+z) % 6) * 0.22
-            begin = -((i*0.11 + z*0.21) % dur)
-            valstr = ';'.join(f'1 {v:.3f}' for v in vals + [vals[0]])
-            bar_groups.append(f'''
-            <g transform="translate({px:.1f} {py:.1f})" opacity="{0.96 - z*0.09:.3f}">
-              <g>
-                <polygon points="0 0 {w:.1f} 0 {w:.1f} {-base_h:.1f} 0 {-base_h:.1f}" fill="{front}" stroke="{stroke}" stroke-opacity="0.22" stroke-width="0.45"/>
-                <polygon points="{w:.1f} 0 {w+d:.1f} {-d:.1f} {w+d:.1f} {-base_h-d:.1f} {w:.1f} {-base_h:.1f}" fill="{side}"/>
-                <polygon points="0 {-base_h:.1f} {w:.1f} {-base_h:.1f} {w+d:.1f} {-base_h-d:.1f} {d:.1f} {-base_h-d:.1f}" fill="{top}"/>
-                <animateTransform attributeName="transform" type="scale" additive="sum" values="{valstr}" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>
-              </g>
-            </g>''')
-            idx += 1
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Outside the IDE music showcase">
-  <defs>
-    <linearGradient id="titlegrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD092"/>
-      <stop offset="45%" stop-color="#FF9B65"/>
-      <stop offset="100%" stop-color="#ED514C"/>
-    </linearGradient>
-    <radialGradient id="ambient" cx="50%" cy="48%" r="60%">
-      <stop offset="0%" stop-color="#8e395c" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#111014" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22182a"/>
-      <stop offset="100%" stop-color="#111014"/>
-    </linearGradient>
-    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
-  </defs>
-  <rect x="1" y="1" width="1198" height="468" rx="18" fill="#0d1117" stroke="#2f3138"/>
-  <text x="28" y="30" fill="#99949f" font-size="10" letter-spacing="2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{esc(cfg['eyebrow'])}</text>
-  <text x="28" y="88" fill="#f5f5f7" font-size="54" letter-spacing="-2.2" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">{esc(cfg['title_main'])}<tspan font-family="Georgia, serif" font-style="italic" fill="url(#titlegrad)">{esc(cfg['title_em'])}</tspan></text>
-  <text x="28" y="114" fill="#a5a1ac" font-size="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{esc(cfg['subtitle'])}</text>
-  <g transform="translate(18 140)">
-    <rect x="0" y="0" width="1164" height="280" rx="16" fill="url(#glass)" stroke="#36313b"/>
-    <ellipse cx="582" cy="120" rx="520" ry="150" fill="url(#ambient)"/>
-    <text x="18" y="18" fill="#8e8495" font-size="8" letter-spacing="1.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">● AUDIO / VISUAL EXPERIMENTS</text>
-    <text x="1146" y="18" text-anchor="end" fill="#8e8495" font-size="8" letter-spacing="1.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">SPECTRAL FIELD</text>
-    <g transform="translate(0 0)">{''.join(grid_lines)}</g>
-    <g>{''.join(bar_groups)}</g>
-    <text x="20" y="260" fill="#79717e" font-size="8" letter-spacing="2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">LOW FREQUENCIES</text>
-    <text x="1140" y="260" text-anchor="end" fill="#79717e" font-size="8" letter-spacing="2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">HIGH FREQUENCIES</text>
-    <text x="18" y="272" fill="#8e8495" font-size="8" letter-spacing="1.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CONTINUOUS SPECTRUM</text>
-    <text x="1146" y="272" text-anchor="end" fill="#8e8495" font-size="8" letter-spacing="1.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">01 — 03 / CREATIVE IDENTITIES</text>
-  </g>
-  <text x="600" y="452" text-anchor="middle" fill="#77717d" font-size="8" letter-spacing="1.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CALLESNIKOV PRODUCTION / END OF TRANSMISSION</text>
-</svg>'''
+def stage(cfg):
+    # Everything inside the spectrum panel uses exactly the same coordinate system.
+    def project(x,y,z):return (355+x*15+z*11,196+x*.8-z*7-y*1.22)
+    grid=[]
+    for i in range(-22,23,2):
+        a,b=project(i,0,0),project(i,0,9);grid.append(f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}"/>')
+    for j in range(10):
+        a,b=project(-22,0,j),project(22,0,j);grid.append(f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}"/>')
+    bars=[]; reflections=[]
+    for z in range(5,-1,-1):
+        for i in range(31):
+            x=i-15.8; hue=(315+i*2.5)%360; w=.72; d=.66
+            a,b,c=project(x,0,z),project(x+w,0,z),project(x+w,0,z+d)
+            fs=[];ss=[];ts=[];rs=[]
+            env=.35+.65*math.exp(-(x/9)**2)
+            for j in range(24):
+                t=TAU*j/24
+                wave=.25+.38*math.sin(i*.39-2*t+z*.8)**2+.37*math.cos(i*.79+t-z*.6)**2
+                h=8+env*wave*(105-z*9)
+                A,B,C,D=project(x,h,z),project(x+w,h,z),project(x+w,h,z+d),project(x,h,z+d)
+                fs.append([a,b,B,A]);ss.append([b,c,C,B]);ts.append([A,B,C,D]);rs.append([a,b,project(x+w,-h*.29,z),project(x,-h*.29,z)])
+            reflections.append(poly(rs,f'hsl({hue},80%,57%)','opacity=".055"'))
+            bars.append(poly(fs,f'hsl({hue},73%,{46-z*3}%)',f'stroke="hsl({hue},85%,70%)" stroke-opacity=".24" stroke-width=".5"'))
+            bars.append(poly(ss,f'hsl({hue},65%,{25-z}%)'))
+            bars.append(poly(ts,f'hsl({hue},86%,{72-z*2}%)'))
+    defs='''<defs><linearGradient id="titlegrad"><stop stop-color="#ffd092"/><stop offset=".45" stop-color="#ff9b65"/><stop offset="1" stop-color="#ed514c"/></linearGradient><radialGradient id="panel" cx="50%" cy="65%" r="75%"><stop stop-color="#281b2d"/><stop offset="1" stop-color="#111014"/></radialGradient><radialGradient id="ambient"><stop stop-color="#8e395c" stop-opacity=".27"/><stop offset="1" stop-color="#111014" stop-opacity="0"/></radialGradient><clipPath id="plot"><rect x="0" y="0" width="760" height="252" rx="4"/></clipPath></defs>'''
+    body=defs+txt(2,12,cfg['eyebrow'],9,extra='letter-spacing="2"')
+    body+=f'<text x="1" y="58" font-size="48" letter-spacing="-2.2" fill="#f5f5f7">{ESC(cfg["title_main"].rstrip())}<tspan dx="8" font-family="Georgia, Times New Roman, serif" font-style="italic" fill="url(#titlegrad)">{ESC(cfg["title_em"])}</tspan></text>'
+    body+=txt(2,83,cfg['subtitle'],12,'#a5a1ac')
+    body+='<rect x="1" y="105" width="798" height="320" rx="15" fill="url(#panel)" stroke="#36313b"/>'
+    body+='<circle cx="16" cy="122" r="2.5" fill="#f6a478"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>'
+    body+=txt(24,125,'AUDIO / VISUAL EXPERIMENTS',8,'#a096a7','letter-spacing="1.4"')+txt(784,125,'SPECTRAL FIELD',8,'#a096a7','text-anchor="end" letter-spacing="1.4"')
+    body+='<g transform="translate(20 135)" clip-path="url(#plot)"><ellipse cx="380" cy="150" rx="350" ry="160" fill="url(#ambient)"/>'
+    body+='<g fill="none" stroke="#856082" stroke-opacity=".2">'+''.join(grid)+'</g>'+''.join(reflections)+''.join(bars)+'</g>'
+    body+=txt(20,395,'LOW FREQUENCIES',8,'#8e8495','letter-spacing="1.5"')+txt(780,395,'HIGH FREQUENCIES',8,'#8e8495','text-anchor="end" letter-spacing="1.5"')
+    body+=txt(16,414,'CONTINUOUS SPECTRUM',8,'#8e8495','letter-spacing="1.2"')+txt(784,414,'01 — 03 / CREATIVE IDENTITIES',8,'#8e8495','text-anchor="end" letter-spacing="1.2"')
+    return svg(800,426,body,'Outside the IDE — animated spatial spectrum')
 
-def suno_icon(x=0, y=0, color="#ffae83"):
-    return f'<text x="{x}" y="{y}" font-size="24" fill="{color}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI Symbol\', sans-serif">✳</text>'
-
-def soundcloud_icon():
-    return '<g fill="#ff924c"><rect x="0" y="9" width="1.5" height="4" rx=".7"/><rect x="3" y="6" width="1.5" height="10" rx=".7"/><rect x="6" y="4" width="1.5" height="14" rx=".7"/><rect x="9" y="2" width="1.5" height="16" rx=".7"/><path d="M13 5Q18 -3 24 6Q32 4 32 12Q32 18 25 18H13Z"/></g>'
-
-def eq_bars(accent, count=28, x0=20, y_base=112, width=8, gap=3, min_h=10, max_h=46, phase_seed=0):
-    bars=[]
-    for i in range(count):
-        x = x0 + i*(width+gap)
-        h = min_h + abs(math.sin(i*0.53+phase_seed)*math.cos(i*0.22))* (max_h-min_h)
-        vals = [0.26, 0.88, 0.42, 1.0, 0.56, 0.73]
-        shift = i % len(vals)
-        vals = vals[shift:] + vals[:shift]
-        valstr = ';'.join(str(v) for v in vals+[vals[0]])
-        dur = 0.42 + (i % 7)*0.11
-        begin = -(i*0.11 + phase_seed*0.13) % dur
-        bars.append(f'''
-        <g transform="translate({x:.1f} {y_base:.1f})">
-          <rect x="0" y="{-h:.1f}" width="{width}" height="{h:.1f}" rx="1.5" fill="url(#grad{i})">
-            <animateTransform attributeName="transform" type="scale" additive="sum" values="1 0.23;1 1;1 0.58;1 0.92;1 0.35;1 0.76;1 0.23" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>
-          </rect>
-        </g>''')
-    return ''.join(bars)
-
-def scope_paths(width=220, height=64):
-    def make(coeff_shift):
-        pts=[]
-        for i in range(0, 149):
-            x = width * i / 148
-            env = math.sin(math.pi * x / width)**1.3
-            y = 32 + env*(15*math.sin(x*0.13 - coeff_shift*4) + 7*math.sin(x*0.29 + coeff_shift*5) + 4*math.cos(x*0.47 - coeff_shift*3))
-            pts.append((x,y))
-        return 'M' + ' L'.join(f'{x:.2f} {y:.2f}' for x,y in pts)
-    # 5 states with same point count
-    return [make(v) for v in (0.0, 0.7, 1.4, 2.1, 2.8)]
-
-def card_svg(profile):
-    w, h = 380, 160
-    accent = profile['accent']
-    bg1, bg2 = profile['bg1'], profile['bg2']
-    label = profile['label']
-    url = profile['url']
-    is_sound = profile['service'] == 'soundcloud'
-    title_icon = soundcloud_icon() if is_sound else ''
-    defs = []
-    if not is_sound:
-        for i in range(28):
-            defs.append(f'<linearGradient id="grad{i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="{accent}" stop-opacity="0.20"/><stop offset="100%" stop-color="{accent}"/></linearGradient>')
-        visual = eq_bars(accent, phase_seed=0 if profile['id']=='suno-1' else 1.7)
+def card(p):
+    w,h=258,113; accent=p['accent']; sc=p['service']=='soundcloud'
+    defs=f'''<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="{p['bg1']}"/><stop offset="1" stop-color="{p['bg2']}"/></linearGradient><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop stop-color="{accent}" stop-opacity=".35"/><stop offset="1" stop-color="{accent}"/></linearGradient><linearGradient id="wave"><stop stop-color="#e86d32"/><stop offset=".5" stop-color="#ffd09a"/><stop offset="1" stop-color="#ff884c"/></linearGradient><filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="2.1"/></filter><clipPath id="clip"><rect x="12" y="38" width="234" height="65" rx="3"/></clipPath></defs>'''
+    body=defs+'<rect x="1" y="1" width="256" height="111" rx="11" fill="url(#bg)" stroke="#39323d"/>'
+    if sc:
+        body+='<g transform="translate(12 14) scale(.73)" fill="#ff924c"><rect x="0" y="9" width="1.5" height="4" rx=".7"/><rect x="3" y="6" width="1.5" height="10" rx=".7"/><rect x="6" y="4" width="1.5" height="14" rx=".7"/><rect x="9" y="2" width="1.5" height="16" rx=".7"/><path d="M13 5Q18 -3 24 6Q32 4 32 12Q32 18 25 18H13Z"/></g>'
     else:
-        paths = scope_paths()
-        vals = ';'.join(paths + [paths[0]])
-        visual = f'''
-          <g stroke="#ed9c62" stroke-opacity="0.09" stroke-width="0.6">
-            <path d="M0 16H340M0 32H340M0 48H340M34 0V64M68 0V64M102 0V64M136 0V64M170 0V64M204 0V64M238 0V64M272 0V64M306 0V64"/>
-          </g>
-          <path d="{paths[0]}" fill="none" stroke="#ff984c" stroke-width="4" opacity="0.45" filter="url(#glow)">
-            <animate attributeName="d" values="{vals}" dur="4.2s" repeatCount="indefinite"/>
-          </path>
-          <path d="{paths[0]}" fill="none" stroke="#e68b4f" stroke-width="1" opacity="0.35">
-            <animate attributeName="d" values="{vals}" dur="4.2s" repeatCount="indefinite"/>
-          </path>
-          <path d="{paths[0]}" fill="none" stroke="url(#waveg)" stroke-width="1.7" stroke-linecap="round">
-            <animate attributeName="d" values="{vals}" dur="4.2s" repeatCount="indefinite"/>
-          </path>
-        '''
-        defs.append('<linearGradient id="waveg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e86d32"/><stop offset="50%" stop-color="#ffd09a"/><stop offset="100%" stop-color="#ff884c"/></linearGradient>')
-        defs.append('<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>')
-    icon_html = f'<g transform="translate(14 16)">{title_icon}</g>' if is_sound else suno_icon(12, 30, '#cf9bf8' if profile['id']=='suno-2' else '#ffae83')
-    label_x = 40 if is_sound else 30
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(label)} music profile card">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="{bg1}"/><stop offset="100%" stop-color="{bg2}"/></linearGradient>
-    {''.join(defs)}
-  </defs>
-  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="url(#bg)" stroke="#39323d"/>
-  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="none" stroke="#ffffff05"/>
-  {icon_html}
-  <text x="{label_x}" y="28" fill="#f5f5f7" font-size="18" font-weight="600" letter-spacing="-0.2" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif">{esc(label)}</text>
-  <text x="{w-22}" y="28" text-anchor="end" fill="#a99aa8" font-size="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">↗</text>
-  <g transform="translate(20 54)">{visual}</g>
-</svg>'''
+        body+=f'<g transform="translate(21 21)" stroke="{accent}" stroke-width="1.6" stroke-linecap="round">'+''.join(f'<path d="M0 -8V8" transform="rotate({a})"/>' for a in [0,45,90,135])+'</g>'
+    body+=txt(41 if sc else 35,26,p['label'],15,'#f5f5f7','font-weight="500" letter-spacing="-.2"')
+    body+='<path d="M237 25l8 -8m-6 0h6v6" fill="none" stroke="#a99aa8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    body+='<g clip-path="url(#clip)">'
+    if sc:
+        body+='<g stroke="#ed9c62" stroke-opacity=".12" stroke-width=".6">'+''.join(f'<path d="M12 {y}H246"/>' for y in [46,62,70,78,94])+''.join(f'<path d="M{x} 39V102"/>' for x in range(12,247,23))+'</g>'
+        for k,stroke,sw,op,filter_ in [(1,'#ff984c',4,.45,'filter="url(#glow)"'),(2,'#e68b4f',1,.35,''),(1,'url(#wave)',1.7,1,'')]:
+            states=[]
+            for j in range(48):
+                t=TAU*j/48; xy=[]
+                for n in range(157):
+                    x=234*n/156; u=x*220/234; env=math.sin(math.pi*n/156)**1.3
+                    y=70+env*(15*math.sin(u*.13-4*t+k)+7*math.sin(u*.29+5*t)+4*math.cos(u*.47-3*t))
+                    xy.append(f'{12+x:.2f} {y:.2f}')
+                states.append('M'+'L'.join(xy))
+            body+=f'<path d="{states[0]}" fill="none" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" stroke-linecap="round" {filter_}>{anim("d",states+[states[0]],6.28)}</path>'
+    else:
+        for i in range(28):
+            seed=0 if p['id']=='suno-1' else 1.7
+            height=9+abs(math.sin(i*.53+seed)*math.cos(i*.22))*43
+            x=14+i*(230/28); vals=[.23,.76,.43,1,.5,.89,.23]; dur=0.7+(i%7)*.18; shift=i%6; vals=vals[:-1];vals=vals[shift:]+vals[:shift];vals+=[vals[0]]
+            body+=f'<g transform="translate({x:.2f} 70)"><rect x="0" y="{-height/2:.2f}" width="6.2" height="{height:.2f}" rx="1.5" fill="url(#bar)"><animateTransform attributeName="transform" type="scale" values="{";".join(f"1 {v}" for v in vals)}" dur="{dur:.2f}s" begin="{-i*.12-seed*.22:.2f}s" repeatCount="indefinite"/></rect></g>'
+    return svg(w,h,body+'</g>',p['label']+' music profile')
 
-(assets/'outside-the-ide-stage.svg').write_text(stage_svg(config), encoding='utf-8')
-for p in config['profiles']:
-    (assets/f"{p['id']}.svg").write_text(card_svg(p), encoding='utf-8')
+def footer():
+    return svg(800,42,'<defs><linearGradient id="line"><stop stop-color="#f29266" stop-opacity="0"/><stop offset=".5" stop-color="#f29266" stop-opacity=".45"/><stop offset="1" stop-color="#f29266" stop-opacity="0"/></linearGradient></defs><path d="M0 9H800" stroke="url(#line)"/>'+txt(400,30,'CALLESNIKOV PRODUCTION / END OF TRANSMISSION',8,'#88818f','text-anchor="middle" letter-spacing="1.8"'),'Callesnikov Production — End of transmission')
 
-# Builder script for user
-builder = f'''#!/usr/bin/env python3
-"""Regenerates the Outside the IDE SVG assets from profiles.json."""
-from pathlib import Path
-import json, runpy
-here = Path(__file__).resolve().parent.parent
-config = here/'assets'/'outside-ide'/'profiles.json'
-print('Configuration file:', config)
-print('This bundle ships with prebuilt SVG files.')
-print('If you want to rebuild them, re-run the original generator source in the archive root.')
-print('Profiles order in README remains: Suno #1, SoundCloud, Suno #2')
-'''
-(tools/'build_outside_the_ide.py').write_text(builder, encoding='utf-8')
-
-readme_section = textwrap.dedent(f'''
-<p align="left">
-  <img src="assets/outside-ide/outside-the-ide-stage.svg"
-       width="100%"
-       alt="Outside the IDE." />
-</p>
-
-<p align="center">
-  <a href="{config['profiles'][0]['url']}"><img src="assets/outside-ide/{config['profiles'][0]['id']}.svg" width="32.7%" alt="Suno #1" /></a>
-  <a href="{config['profiles'][1]['url']}"><img src="assets/outside-ide/{config['profiles'][1]['id']}.svg" width="32.7%" alt="SoundCloud" /></a>
-  <a href="{config['profiles'][2]['url']}"><img src="assets/outside-ide/{config['profiles'][2]['id']}.svg" width="32.7%" alt="Suno #2" /></a>
-</p>
-''').strip() + '\n'
-(root/'README-section.md').write_text(readme_section, encoding='utf-8')
-
-install = textwrap.dedent('''
-# Outside the IDE — Installation
-
-## Contents
-
-```text
-outside-the-ide/
-├── README-section.md
-├── INSTALL.md
-├── assets/
-│   └── outside-ide/
-│       ├── outside-the-ide-stage.svg
-│       ├── suno-1.svg
-│       ├── soundcloud.svg
-│       ├── suno-2.svg
-│       └── profiles.json
-└── tools/
-    └── build_outside_the_ide.py
-```
-
-## How to integrate
-
-1. Copy `assets/outside-ide/` into your GitHub profile repository.
-2. Copy `README-section.md` or paste its contents into `README.md`.
-3. Commit and push.
-
-## Notes
-
-- The top stage SVG is decorative and non-clickable.
-- The three lower cards are separate SVG files, so each one can be wrapped with its own link in README.
-- All animations are embedded directly in SVG using SMIL. No JavaScript or external icon URLs are required.
-- SoundCloud stays in the center and uses the oscilloscope animation.
-- `profiles.json` stores the display labels and URLs in case you want to keep a simple source of truth.
-
-## Updating links manually
-
-If a profile URL changes, update it in two places:
-
-- `assets/outside-ide/profiles.json`
-- `README-section.md`
-
-## Recommended section order
-
-Place this block after the Engineering Neural Map, as the final section of the profile.
-''').strip() + '\n'
-(root/'INSTALL.md').write_text(install, encoding='utf-8')
-
-# simple html preview
-html_doc = f'''<!doctype html><meta charset="utf-8"><title>Outside the IDE Preview</title>
-<body style="margin:0;background:#0d1117;padding:24px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <img src="assets/outside-ide/outside-the-ide-stage.svg" style="width:100%;display:block;">
-    <div style="display:flex;gap:1%;margin-top:12px;">
-      <a href="{config['profiles'][0]['url']}" style="width:32.7%;display:block;"><img src="assets/outside-ide/suno-1.svg" style="width:100%;display:block;"></a>
-      <a href="{config['profiles'][1]['url']}" style="width:32.7%;display:block;"><img src="assets/outside-ide/soundcloud.svg" style="width:100%;display:block;"></a>
-      <a href="{config['profiles'][2]['url']}" style="width:32.7%;display:block;"><img src="assets/outside-ide/suno-2.svg" style="width:100%;display:block;"></a>
-    </div>
-  </div>
-</body>'''
-(root/'preview-local.html').write_text(html_doc, encoding='utf-8')
-
-# zip bundle
-zip_path = Path('/mnt/data/outside-the-ide.zip')
-with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
-    for path in root.rglob('*'):
-        z.write(path, path.relative_to(root))
-print('Generated', root)
-print('ZIP', zip_path)
+def build():
+    cfg=json.loads((OUT/'profiles.json').read_text(encoding='utf-8')); profiles=cfg['profiles']
+    assets={'outside-the-ide-stage.svg':stage(cfg),'outside-the-ide-footer.svg':footer(),**{p['id']+'.svg':card(p) for p in profiles}}
+    for name,content in assets.items():ET.fromstring(content);(OUT/name).write_text(content,encoding='utf-8')
+    cards='\n'.join(f'  <a href="{ESC(p["url"])}"><img src="assets/outside-ide/{p["id"]}.svg" width="32.5%" alt="{ESC(p["label"])}"></a>' for p in profiles)
+    md='<p align="left">\n  <img src="assets/outside-ide/outside-the-ide-stage.svg" width="100%" alt="Outside the IDE.">\n</p>\n\n<p align="center">\n'+cards+'\n</p>\n\n<p align="center">\n  <img src="assets/outside-ide/outside-the-ide-footer.svg" width="100%" alt="End of transmission">\n</p>\n'
+    (ROOT/'README-section.md').write_text(md,encoding='utf-8')
+    (ROOT/'preview-local.html').write_text('<!doctype html><meta charset="utf-8"><title>Outside the IDE</title><style>body{background:#0d1117;margin:0;padding:24px;font-family:Arial}main{max-width:800px;margin:auto}p{margin:0 0 8px}img{vertical-align:middle}a{text-decoration:none}</style><main>'+md+'</main>',encoding='utf-8')
+    print(f'Generated {len(assets)} SVG files in {OUT}')
+if __name__=='__main__':build()
