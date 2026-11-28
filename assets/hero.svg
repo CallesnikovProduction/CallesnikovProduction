@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1280" height="400"
+     viewBox="0 0 1280 400">
+
+  <title>Callesnikov Production</title>
+
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080808"/>
+      <stop offset="100%" stop-color="#101012"/>
+    </linearGradient>
+
+    <linearGradient id="accent">
+      <stop offset="0%" stop-color="#FFB266">
+        <animate attributeName="stop-color"
+                 values="#FFB266;#FF7842;#FFB266"
+                 dur="3s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#F47B35">
+        <animate attributeName="stop-color"
+                 values="#F47B35;#FFB266;#F47B35"
+                 dur="3s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#ED514C"/>
+    </linearGradient>
+
+    <linearGradient id="beam">
+      <stop offset="0%" stop-color="#FF7842" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#FFAA60"/>
+      <stop offset="70%" stop-color="#FF514C"/>
+      <stop offset="100%" stop-color="#FF514C" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="track">
+      <rect x="100" y="374" width="1080" height="5"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .system {
+      font-family: -apple-system, BlinkMacSystemFont,
+        'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .headline {
+      font-size: 72px;
+      font-weight: 400;
+      letter-spacing: -3.5px;
+      fill: #F5F5F7;
+    }
+
+    .word {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 76px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      fill: url(#accent);
+
+      animation: wordSwap 6s
+        cubic-bezier(.22,.8,.25,1) infinite both;
+    }
+
+    #w2 { animation-delay: 1s; }
+    #w3 { animation-delay: 2s; }
+    #w4 { animation-delay: 3s; }
+    #w5 { animation-delay: 4s; }
+    #w6 { animation-delay: 5s; }
+
+    @keyframes wordSwap {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(6px);
+      }
+
+      3.333% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      13% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      16.6667%, 100% {
+        opacity: 0;
+        transform: translateY(-10px);
+        filter: blur(5px);
+      }
+    }
+
+    .indicator {
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
+    .beam {
+      animation: sweep 2.5s linear infinite;
+    }
+
+    @keyframes sweep {
+      from { transform: translateX(0); }
+      to { transform: translateX(1420px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .word, .beam, .indicator {
+        animation: none;
+      }
+
+      .word { opacity: 0; }
+      #w1 { opacity: 1; }
+    }
+  </style>
+
+  <!-- Matte background -->
+  <rect width="1280" height="400" rx="14"
+        fill="url(#background)"/>
+
+  <!-- Brand -->
+  <circle class="indicator"
+          cx="104" cy="54" r="4"
+          fill="#FF7547"/>
+
+  <text class="system"
+        x="121" y="59"
+        font-size="14"
+        letter-spacing="3.5"
+        fill="#909095">
+    CALLESNIKOV PRODUCTION
+  </text>
+
+  <!-- Main typography -->
+  <g class="system headline">
+    <text x="100" y="148">
+      A young engineer,
+    </text>
+
+    <text x="100" y="226">
+      looking for...
+    </text>
+  </g>
+
+  <!-- Synchronized rotating words -->
+  <g>
+    <text id="w1" class="word"
+          x="100" y="307" opacity="1">convenience</text>
+
+    <text id="w2" class="word"
+          x="100" y="307" opacity="0">development speed</text>
+
+    <text id="w3" class="word"
+          x="100" y="307" opacity="0">hyperautomation</text>
+
+    <text id="w4" class="word"
+          x="100" y="307" opacity="0">diplomacy</text>
+
+    <text id="w5" class="word"
+          x="100" y="307" opacity="0">JVM-integrations</text>
+
+    <text id="w6" class="word"
+          x="100" y="307" opacity="0">Kotlin</text>
+  </g>
+
+  <!-- Subtitle -->
+  <text class="system"
+        x="100" y="353"
+        font-size="13"
+        letter-spacing="2.7"
+        fill="#828287">
+    KOTLIN · RUST · RESEARCH · DARKNET-ENGINEERING
+  </text>
+
+  <!-- Progress track -->
+  <line x1="100" y1="376"
+        x2="1180" y2="376"
+        stroke="#29292D" stroke-width="1.5"/>
+
+  <!-- Infinite running beam -->
+  <g clip-path="url(#track)">
+    <rect class="beam"
+          x="-240" y="375"
+          width="240" height="2.5"
+          rx="1.25"
+          fill="url(#beam)"/>
+  </g>
+
+</svg>

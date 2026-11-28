@@ -1,3 +1,9 @@
+
+<p align="center">
+  <img src="./assets/hero.svg" width="100%"
+       alt="Callesnikov Production"/>
+</p>
+
 ## What's going on? <img src="assets/catmeme.gif" width="24">
 
 > Misunderstood programmer. Generated genius. Not a billionaire yet.
