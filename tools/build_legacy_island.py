@@ -36,8 +36,8 @@ parts=[]; add=parts.append
 add(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1002" viewBox="0 0 1000 835" role="img" aria-labelledby="title desc" font-family="{FONT}">
 <title id="title">Island of Legacy.</title><desc id="desc">Stationary holographic point-cloud island with a moving scanning wave and ClapCtrl and BetterHunter beacons.</desc>
 <defs><linearGradient id="accent"><stop stop-color="#ffd092"/><stop offset=".5" stop-color="#ff9b65"/><stop offset="1" stop-color="#ed514c"/></linearGradient>
-<radialGradient id="ambient" cx="50%" cy="60%" r="65%"><stop stop-color="#10252c"/><stop offset=".76" stop-color="#080d14"/><stop offset="1" stop-color="#090e14"/></radialGradient>
-<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#14232b"/><stop offset=".85" stop-color="#0b1119"/></linearGradient>
+<radialGradient id="ambient" cx="50%" cy="65%" r="75%"><stop stop-color="#281b2d"/><stop offset="1" stop-color="#111014"/></radialGradient>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#281b2d"/><stop offset=".85" stop-color="#111014"/></linearGradient>
 <linearGradient id="read" x2="0" y2="1"><stop stop-color="#6bdae0" stop-opacity="0"/><stop offset=".5" stop-color="#6bdae0" stop-opacity=".055"/><stop offset="1" stop-color="#6bdae0" stop-opacity="0"/></linearGradient>
 <clipPath id="mapClip"><rect width="1000" height="650" rx="5"/></clipPath>''')
 for i,p in enumerate(P):
@@ -46,7 +46,7 @@ add('</defs>')
 add(mono(2,18,'07 / ARCHIVED EXPERIMENTS',11,'#84939e'))
 add('<text x="0" y="86" font-size="65" letter-spacing="-3" fill="#f5f5f7">Island of <tspan font-family="Georgia, Times New Roman, serif" font-style="italic" fill="url(#accent)">Legacy.</tspan></text>')
 add(text(2,123,'Not everything I built was meant to last.',17,'#9ba5af'))
-add('<g transform="translate(0 150)"><rect width="1000" height="650" rx="5" fill="url(#ambient)" stroke="#263c47"/><g clip-path="url(#mapClip)">')
+add('<g transform="translate(0 150)"><rect width="1000" height="650" rx="5" fill="url(#ambient)" stroke="#36313b"/><g clip-path="url(#mapClip)">')
 # Static projected grid and coast; no renderer-dependent non-scaling strokes.
 add('<g stroke="#5bcfd3" stroke-opacity=".09" fill="none" stroke-width="1">')
 for i in range(-9,10):
@@ -114,23 +114,23 @@ add(mono(500,568,'I S L A N D   /   O F   /   L E G A C Y',10,CYAN,'text-anchor=
 add(mono(20,632,'POINT CLOUD / TERRAIN MODEL'));add(mono(980,632,'SCANNING ARCHIVE',10,extra='text-anchor="end"'));add('</g>')
 # Split stage and archive documents so each document can be linked from README.
 A=ROOT/'assets/legacy'; A.mkdir(parents=True,exist_ok=True)
-add('<path d="M500 800v14H245v18M500 814H755v18" fill="none" stroke="#45636c" stroke-dasharray="3 5"/>')
+add('<path d="M500 800v14H245v18M500 814H755v18" fill="none" stroke="#66566a" stroke-dasharray="3 5"/>')
 for idx,p in enumerate(P):add(f'<circle cx="{245+510*idx}" cy="832" r="2.5" fill="{p["color"]}"/>')
 add('</svg>')
 output=A/'island-of-legacy.svg'; output.write_text('\n'.join(parts),encoding='utf-8')
 for idx,p in enumerate(P):
     col=p['color']; h=270; shape='M1 1H451L489 29V239L466 269H1Z'
     doc=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="588" height="324" viewBox="0 0 490 270" role="img" font-family="{FONT}"><title>{escape(p['name'])} — archive document</title><desc>{escape(p['quote']+' '+p['body'].replace(chr(10),' '))}</desc>
-<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#14232b"/><stop offset=".85" stop-color="#0b1119"/></linearGradient><linearGradient id="read" x2="0" y2="1"><stop stop-color="#6bdae0" stop-opacity="0"/><stop offset=".5" stop-color="#6bdae0" stop-opacity=".055"/><stop offset="1" stop-color="#6bdae0" stop-opacity="0"/></linearGradient><clipPath id="doc"><path d="{shape}"/></clipPath></defs>''']
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#281b2d"/><stop offset=".85" stop-color="#111014"/></linearGradient><linearGradient id="read" x2="0" y2="1"><stop stop-color="#6bdae0" stop-opacity="0"/><stop offset=".5" stop-color="#6bdae0" stop-opacity=".055"/><stop offset="1" stop-color="#6bdae0" stop-opacity="0"/></linearGradient><clipPath id="doc"><path d="{shape}"/></clipPath></defs>''']
     d=doc.append
-    d(f'<path d="{shape}" fill="url(#paper)" stroke="#263c47" stroke-width="1.4"/><path d="M1 269V1H180 M489 211V239L466 269H320" fill="none" stroke="{col}" stroke-opacity=".8" stroke-width="1.1"/>')
-    d(f'<path d="M29 25l4 4-4 4-4-4Z" fill="{col}"/>');d(mono(40,35,f'ARCHIVE DOCUMENT / 0{idx+1}',11,col));d(text(26,83,p['name'],29));d('<path d="M26 103H464" stroke="#52616a" stroke-opacity=".48"/>')
+    d(f'<path d="{shape}" fill="url(#paper)" stroke="#36313b" stroke-width="1.4"/><path d="M1 269V1H180 M489 211V239L466 269H320" fill="none" stroke="{col}" stroke-opacity=".8" stroke-width="1.1"/>')
+    d(f'<path d="M29 25l4 4-4 4-4-4Z" fill="{col}"/>');d(mono(40,35,f'ARCHIVE DOCUMENT / 0{idx+1}',11,col));d(text(26,83,p['name'],29));d('<path d="M26 103H464" stroke="#655868" stroke-opacity=".48"/>')
     d(f'<path d="M26 120V222" stroke="{col}" stroke-width="1.4"/>')
     d(text(40,137,p['quote'],20,'#c8d4dd','font-family="Georgia, Times New Roman, serif" font-style="italic"'))
     lines=[line for para in p['body'].splitlines() for line in textwrap.wrap(para,width=49,break_long_words=False,break_on_hyphens=False)]
     assert len(lines)<=3,(p['name'],lines)
     for j,line in enumerate(lines):d(text(40,167+j*21,line,18.5,'#a9bbc5','font-family="Georgia, Times New Roman, serif" font-style="italic"'))
-    d('<path d="M26 234H464" stroke="#263c47"/>');d(mono(26,253,'HISTORY PRESERVED',8,'#728c98'));d(mono(448,253,'OPEN REPOSITORY',10,col,'text-anchor="end"'));d(f'<path d="M454 253l8-8m-6 0h6v6" stroke="{col}" fill="none" stroke-width="1.2"/>')
+    d('<path d="M26 234H464" stroke="#36313b"/>');d(mono(26,253,'HISTORY PRESERVED',8,'#728c98'));d(mono(448,253,'OPEN REPOSITORY',10,col,'text-anchor="end"'));d(f'<path d="M454 253l8-8m-6 0h6v6" stroke="{col}" fill="none" stroke-width="1.2"/>')
     d(f'<g clip-path="url(#doc)"><rect y="-30" width="490" height="30" fill="url(#read)"><animate attributeName="y" values="-30;-30;271;271" keyTimes="0;.3;.7;1" dur="8s" begin="{idx*4}s" repeatCount="indefinite"/></rect></g></svg>')
     (A/('clapctrl.svg' if idx==0 else 'betterhunter.svg')).write_text('\n'.join(doc),encoding='utf-8')
 footer=f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="30" viewBox="0 0 1000 25">'+mono(0,13,'ARCHIVE / STANDBY',9,'#647884')+mono(1000,13,'HISTORY PRESERVED',9,'#647884','text-anchor="end"')+'</svg>'

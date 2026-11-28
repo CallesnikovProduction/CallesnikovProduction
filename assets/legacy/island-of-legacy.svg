@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1002" viewBox="0 0 1000 835" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif">
 <title id="title">Island of Legacy.</title><desc id="desc">Stationary holographic point-cloud island with a moving scanning wave and ClapCtrl and BetterHunter beacons.</desc>
 <defs><linearGradient id="accent"><stop stop-color="#ffd092"/><stop offset=".5" stop-color="#ff9b65"/><stop offset="1" stop-color="#ed514c"/></linearGradient>
-<radialGradient id="ambient" cx="50%" cy="60%" r="65%"><stop stop-color="#10252c"/><stop offset=".76" stop-color="#080d14"/><stop offset="1" stop-color="#090e14"/></radialGradient>
-<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#14232b"/><stop offset=".85" stop-color="#0b1119"/></linearGradient>
+<radialGradient id="ambient" cx="50%" cy="65%" r="75%"><stop stop-color="#281b2d"/><stop offset="1" stop-color="#111014"/></radialGradient>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#281b2d"/><stop offset=".85" stop-color="#111014"/></linearGradient>
 <linearGradient id="read" x2="0" y2="1"><stop stop-color="#6bdae0" stop-opacity="0"/><stop offset=".5" stop-color="#6bdae0" stop-opacity=".055"/><stop offset="1" stop-color="#6bdae0" stop-opacity="0"/></linearGradient>
 <clipPath id="mapClip"><rect width="1000" height="650" rx="5"/></clipPath>
 <radialGradient id="glow0"><stop stop-color="#a9eb86" stop-opacity=".65"/><stop offset="1" stop-color="#a9eb86" stop-opacity="0"/></radialGradient>
@@ -11,7 +11,7 @@
 <text x="2" y="18" font-size="11" fill="#84939e" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" >07 / ARCHIVED EXPERIMENTS</text>
 <text x="0" y="86" font-size="65" letter-spacing="-3" fill="#f5f5f7">Island of <tspan font-family="Georgia, Times New Roman, serif" font-style="italic" fill="url(#accent)">Legacy.</tspan></text>
 <text x="2" y="123" font-size="17" fill="#9ba5af" >Not everything I built was meant to last.</text>
-<g transform="translate(0 150)"><rect width="1000" height="650" rx="5" fill="url(#ambient)" stroke="#263c47"/><g clip-path="url(#mapClip)">
+<g transform="translate(0 150)"><rect width="1000" height="650" rx="5" fill="url(#ambient)" stroke="#36313b"/><g clip-path="url(#mapClip)">
 <g stroke="#5bcfd3" stroke-opacity=".09" fill="none" stroke-width="1">
 <path d="M-200.95 327.64L80.74 674.18M-140.09 228.99L731.18 86.17"/>
 <path d="M-138.71 317.44L142.98 663.98M-117.37 256.94L753.9 114.12"/>
@@ -292,7 +292,7 @@
 <text x="20" y="632" font-size="10" fill="#6e9da9" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" >POINT CLOUD / TERRAIN MODEL</text>
 <text x="980" y="632" font-size="10" fill="#6e9da9" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" letter-spacing="1.4" text-anchor="end">SCANNING ARCHIVE</text>
 </g>
-<path d="M500 800v14H245v18M500 814H755v18" fill="none" stroke="#45636c" stroke-dasharray="3 5"/>
+<path d="M500 800v14H245v18M500 814H755v18" fill="none" stroke="#66566a" stroke-dasharray="3 5"/>
 <circle cx="245" cy="832" r="2.5" fill="#a9eb86"/>
 <circle cx="755" cy="832" r="2.5" fill="#f2f6fa"/>
 </svg>
