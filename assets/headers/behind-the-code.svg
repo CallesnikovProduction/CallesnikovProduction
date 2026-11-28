@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="title" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+  <title id="title">01 / THE PERSON — Behind the code.</title>
+  <defs><linearGradient id="accent"><stop stop-color="#FFB266"/><stop offset=".5" stop-color="#F47B35"/><stop offset="1" stop-color="#ED514C"/></linearGradient></defs>
+  <text x="5" y="22" font-size="15" letter-spacing="3" fill="#98989E">01 / THE PERSON</text>
+  <text x="3" y="85" font-size="62" font-weight="400" letter-spacing="-3" fill="#F5F5F7">Behind the <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="url(#accent)">code.</tspan></text>
+</svg>
