@@ -1,8 +1,108 @@
 
 <p align="center">
-  <img src="./assets/hero.svg" width="100%"
+  <img src="./assets/immortal-headline.svg" width="100%"
        alt="Callesnikov Production"/>
 </p>
+
+
+<sub><code>01 / THE PERSON</code></sub>
+# Behind the code.
+
+> Misunderstood programmer. Generated genius. Not a billionaire yet.
+
+I'm Stephan, a 20-year-old software engineer and computer science student.
+
+I started taking programming seriously in 2025 with Java. Since then, my interests have expanded from language fundamentals to JVM internals, software architecture, automation, and AI-assisted engineering.
+
+Sometimes a vibecoder. Always curious about what happens under the hood.
+
+
+<p align="left">
+  <img src="assets/projects/selected-work.svg"
+       width="100%"
+       alt="Things I build.">
+</p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/CallesnikovProduction/ksenax-local-mobile">
+        <img src="assets/projects/ksenax-local-mobile.svg"
+             width="100%" alt="ksenax-local-mobile">
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/CallesnikovProduction/earthquake-fourier-processing">
+        <img src="assets/projects/earthquake-fourier-processing.svg"
+             width="100%" alt="earthquake-fourier-processing">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/CallesnikovProduction/onionall-github-mirror">
+        <img src="assets/projects/onionall-github-mirror.svg"
+             width="100%" alt="onionall-github-mirror">
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/CallesnikovProduction/jvm-deslop-please-skill">
+        <img src="assets/projects/jvm-deslop-please-skill.svg"
+             width="100%" alt="jvm-deslop-please-skill">
+      </a>
+    </td>
+  </tr>
+</table>
+
+
+<sub><code>02 / SELECTED WORK</code></sub>
+# Things I build.
+
+I'm particularly interested in building tools that make other tools better.
+
+My projects explore software architecture, developer automation, knowledge discovery, and the relationship between human judgment and machine execution.
+
+### Selected projects
+
+**JVM Deslop Please**
+
+An evidence-driven architecture auditing and refactoring skill for Java and Kotlin. Built around static analysis, behavioral verification, and controlled architectural changes.
+
+**Onionall Brawler**
+
+An experimental discovery and research system exploring information retrieval, process orchestration, and darknet engineering.
+
+
+<sub><code>03 / ENGINEERING</code></sub>
+# Under the hood.
+
+Kotlin is my main engineering language. Java is where it all began. Rust is where my curiosity currently takes me.
+
+I'm interested in:
+
+- JVM and backend engineering.
+    
+- Software architecture and distributed systems.
+    
+- AI agents and developer tooling.
+    
+- Automation and information retrieval.
+    
+- Reverse engineering and software internals.
+    
+
+## Engineering Bookshelf
+
+_From language fundamentals to concurrent and cross-platform systems._
+
+Books that have shaped, challenged, or expanded my understanding of software engineering.
+
+## Outside the IDE.
+
+Not everything I create needs to compile.
+
+I also experiment with generative music, motion design, and audiovisual storytelling. Occasionally, the results are louder than my production logs.
+
+**SoundCloud — bratislava_dolgih**
 
 ## What's going on? <img src="assets/catmeme.gif" width="24">
 
